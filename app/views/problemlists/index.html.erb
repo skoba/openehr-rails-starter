@@ -1,0 +1,33 @@
+<h1>Listing Problemlists</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= Problemlist.human_attribute_name(:problem_diagnosis_problem_diagnosis_name) %></th>
+      <th><%= Problemlist.human_attribute_name(:problem_diagnosis_date_time_of_onset) %></th>
+      <th><%= Problemlist.human_attribute_name(:problem_diagnosis_date_time_clinically_recognised) %></th>
+      <th><%= Problemlist.human_attribute_name(:problem_diagnosis_date_time_of_resolution) %></th>
+      <th><%= Problemlist.human_attribute_name(:problem_diagnosis_diagnostic_certainty) %></th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @problemlists.each do |problemlist| %>
+      <tr>
+        <td><%= problemlist.problem_diagnosis_problem_diagnosis_name %></td>
+        <td><%= problemlist.problem_diagnosis_date_time_of_onset %></td>
+        <td><%= problemlist.problem_diagnosis_date_time_clinically_recognised %></td>
+        <td><%= problemlist.problem_diagnosis_date_time_of_resolution %></td>
+        <td><%= problemlist.problem_diagnosis_diagnostic_certainty %></td>
+        <td><%= link_to 'Show', problemlist_path(problemlist) %></td>
+        <td><%= link_to 'Edit', edit_problemlist_path(problemlist) %></td>
+        <td><%= button_to 'Destroy', problemlist_path(problemlist), method: :delete, data: { turbo_confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Problemlist', new_problemlist_path %>

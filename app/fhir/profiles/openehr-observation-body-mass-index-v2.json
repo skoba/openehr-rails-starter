@@ -1,0 +1,94 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "openehr-observation-body-mass-index-v2",
+  "url": "urn:openehr:openEHR-EHR-OBSERVATION.body_mass_index.v2",
+  "name": "BodyMassIndex",
+  "title": "openEHR Body mass index (openEHR-EHR-OBSERVATION.body_mass_index.v2)",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "path": "Observation.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.body_mass_index.v2"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.component",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "code"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "path": "Observation.component",
+        "sliceName": "body-mass-index",
+        "min": 0
+      },
+      {
+        "path": "Observation.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.body_mass_index.v2#at0004"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.component.value[x]",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ],
+        "patternQuantity": {
+          "unit": "kg/m2",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg/m2"
+        }
+      },
+      {
+        "path": "Observation.component",
+        "sliceName": "body-mass-index-at0013",
+        "min": 0
+      },
+      {
+        "path": "Observation.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.body_mass_index.v2#at0013"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.component.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

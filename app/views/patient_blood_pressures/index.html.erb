@@ -1,0 +1,29 @@
+<h1>Listing Colnec patient blood pressure.v0s</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= PatientBloodPressure.human_attribute_name(:heart_rate_pulse) %></th>
+      <th><%= PatientBloodPressure.human_attribute_name(:blood_pressure_systolic) %></th>
+      <th><%= PatientBloodPressure.human_attribute_name(:blood_pressure_diastolic) %></th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @patient_blood_pressures.each do |patient_blood_pressure| %>
+      <tr>
+        <td><%= patient_blood_pressure.heart_rate_pulse %> /min</td>
+        <td><%= patient_blood_pressure.blood_pressure_systolic %> mm[Hg]</td>
+        <td><%= patient_blood_pressure.blood_pressure_diastolic %> mm[Hg]</td>
+        <td><%= link_to 'Show', patient_blood_pressure_path(patient_blood_pressure) %></td>
+        <td><%= link_to 'Edit', edit_patient_blood_pressure_path(patient_blood_pressure) %></td>
+        <td><%= button_to 'Destroy', patient_blood_pressure_path(patient_blood_pressure), method: :delete, data: { turbo_confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Colnec patient blood pressure.v0', new_patient_blood_pressure_path %>

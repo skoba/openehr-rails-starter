@@ -1,0 +1,11 @@
+en:
+  activerecord:
+    models:
+      problemlist: Problemlist
+    attributes:
+      problemlist:
+        problem_diagnosis_problem_diagnosis_name: "Problem/Diagnosis name"
+        problem_diagnosis_date_time_of_onset: "Date/time of onset"
+        problem_diagnosis_date_time_clinically_recognised: "Date/time clinically recognised"
+        problem_diagnosis_date_time_of_resolution: "Date/time of resolution"
+        problem_diagnosis_diagnostic_certainty: "Diagnostic certainty"

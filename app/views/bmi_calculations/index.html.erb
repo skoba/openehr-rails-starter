@@ -1,0 +1,31 @@
+<h1>Listing Bmi calculations</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= BmiCalculation.human_attribute_name(:height) %></th>
+      <th><%= BmiCalculation.human_attribute_name(:body_weight) %></th>
+      <th><%= BmiCalculation.human_attribute_name(:body_mass_index) %></th>
+      <th><%= BmiCalculation.human_attribute_name(:body_mass_index_at0013) %></th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @bmi_calculations.each do |bmi_calculation| %>
+      <tr>
+        <td><%= bmi_calculation.height %> cm</td>
+        <td><%= bmi_calculation.body_weight %> kg</td>
+        <td><%= bmi_calculation.body_mass_index %> kg/m2</td>
+        <td><%= bmi_calculation.body_mass_index_at0013 %></td>
+        <td><%= link_to 'Show', bmi_calculation_path(bmi_calculation) %></td>
+        <td><%= link_to 'Edit', edit_bmi_calculation_path(bmi_calculation) %></td>
+        <td><%= button_to 'Destroy', bmi_calculation_path(bmi_calculation), method: :delete, data: { turbo_confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Bmi calculation', new_bmi_calculation_path %>

@@ -1,0 +1,43 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "openehr-observation-heart-rate-pulse-v1",
+  "url": "urn:openehr:openEHR-EHR-OBSERVATION.heart_rate-pulse.v1",
+  "name": "HeartRatePulse",
+  "title": "openEHR Heart rate pulse (openEHR-EHR-OBSERVATION.heart_rate-pulse.v1)",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "path": "Observation.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.heart_rate-pulse.v1"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.value[x]",
+        "min": 0,
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ],
+        "patternQuantity": {
+          "unit": "/min",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    ]
+  }
+}

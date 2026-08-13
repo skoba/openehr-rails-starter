@@ -1,0 +1,10 @@
+en:
+  activerecord:
+    models:
+      bmi_calculation: Bmi calculation
+    attributes:
+      bmi_calculation:
+        height: "身長"
+        body_weight: "体重"
+        body_mass_index: "Body mass index"
+        body_mass_index_at0013: "判定"

@@ -1,0 +1,33 @@
+<%= form_with(model: bmi_calculation) do |f| %>
+  <% if bmi_calculation.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(bmi_calculation.errors.count, "error") %> prohibited this record from being saved:</h2>
+      <ul>
+        <% bmi_calculation.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :height, BmiCalculation.human_attribute_name(:height) %><br>
+    <%= f.number_field :height, step: :any, min: 0, max: 1000 %> cm
+  </div>
+  <div class="field">
+    <%= f.label :body_weight, BmiCalculation.human_attribute_name(:body_weight) %><br>
+    <%= f.number_field :body_weight, step: :any, min: 0, max: 1000 %> kg
+  </div>
+  <div class="field">
+    <%= f.label :body_mass_index, BmiCalculation.human_attribute_name(:body_mass_index) %><br>
+    <%= f.number_field :body_mass_index, step: :any, min: 0, max: 1000 %> kg/m2
+  </div>
+  <div class="field">
+    <%= f.label :body_mass_index_at0013, BmiCalculation.human_attribute_name(:body_mass_index_at0013) %><br>
+    <%= f.text_field :body_mass_index_at0013 %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

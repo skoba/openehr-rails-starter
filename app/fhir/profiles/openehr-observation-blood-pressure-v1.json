@@ -1,0 +1,99 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "openehr-observation-blood-pressure-v1",
+  "url": "urn:openehr:openEHR-EHR-OBSERVATION.blood_pressure.v1",
+  "name": "BloodPressure",
+  "title": "openEHR Blood pressure (openEHR-EHR-OBSERVATION.blood_pressure.v1)",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "path": "Observation.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.blood_pressure.v1"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.component",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "code"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "path": "Observation.component",
+        "sliceName": "blood-pressure-systolic",
+        "min": 0
+      },
+      {
+        "path": "Observation.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.blood_pressure.v1#at0004"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.component.value[x]",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ],
+        "patternQuantity": {
+          "unit": "mm[Hg]",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        }
+      },
+      {
+        "path": "Observation.component",
+        "sliceName": "blood-pressure-diastolic",
+        "min": 0
+      },
+      {
+        "path": "Observation.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.blood_pressure.v1#at0005"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.component.value[x]",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ],
+        "patternQuantity": {
+          "unit": "mm[Hg]",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        }
+      }
+    ]
+  }
+}

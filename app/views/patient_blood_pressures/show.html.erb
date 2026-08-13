@@ -1,0 +1,17 @@
+<h1>Colnec patient blood pressure.v0</h1>
+
+<p>
+  <strong><%= PatientBloodPressure.human_attribute_name(:heart_rate_pulse) %></strong>:
+  <%= @patient_blood_pressure.heart_rate_pulse %> /min
+</p>
+<p>
+  <strong><%= PatientBloodPressure.human_attribute_name(:blood_pressure_systolic) %></strong>:
+  <%= @patient_blood_pressure.blood_pressure_systolic %> mm[Hg]
+</p>
+<p>
+  <strong><%= PatientBloodPressure.human_attribute_name(:blood_pressure_diastolic) %></strong>:
+  <%= @patient_blood_pressure.blood_pressure_diastolic %> mm[Hg]
+</p>
+
+<%= link_to 'Edit', edit_patient_blood_pressure_path(@patient_blood_pressure) %> |
+<%= link_to 'Back', patient_blood_pressures_path %>

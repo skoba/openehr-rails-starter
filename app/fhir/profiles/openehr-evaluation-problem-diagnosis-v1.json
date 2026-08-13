@@ -1,0 +1,164 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "openehr-evaluation-problem-diagnosis-v1",
+  "url": "urn:openehr:openEHR-EHR-EVALUATION.problem_diagnosis.v1",
+  "name": "ProblemDiagnosis",
+  "title": "openEHR Problem diagnosis (openEHR-EHR-EVALUATION.problem_diagnosis.v1)",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Condition",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Condition",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "path": "Condition.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-EVALUATION.problem_diagnosis.v1"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.component",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "code"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "path": "Condition.component",
+        "sliceName": "problem-diagnosis-problem-diagnosis-name",
+        "min": 0
+      },
+      {
+        "path": "Condition.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-EVALUATION.problem_diagnosis.v1#at0002"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.component.value[x]",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "path": "Condition.component",
+        "sliceName": "problem-diagnosis-date-time-of-onset",
+        "min": 0
+      },
+      {
+        "path": "Condition.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-EVALUATION.problem_diagnosis.v1#at0077"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.component.value[x]",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "path": "Condition.component",
+        "sliceName": "problem-diagnosis-date-time-clinically-recognised",
+        "min": 0
+      },
+      {
+        "path": "Condition.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-EVALUATION.problem_diagnosis.v1#at0003"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.component.value[x]",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "path": "Condition.component",
+        "sliceName": "problem-diagnosis-date-time-of-resolution",
+        "min": 0
+      },
+      {
+        "path": "Condition.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-EVALUATION.problem_diagnosis.v1#at0030"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.component.value[x]",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "path": "Condition.component",
+        "sliceName": "problem-diagnosis-diagnostic-certainty",
+        "min": 0
+      },
+      {
+        "path": "Condition.component.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-EVALUATION.problem_diagnosis.v1#at0073"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Condition.component.value[x]",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "binding": {
+          "strength": "required"
+        }
+      }
+    ]
+  }
+}

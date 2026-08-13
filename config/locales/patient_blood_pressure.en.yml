@@ -1,0 +1,9 @@
+en:
+  activerecord:
+    models:
+      patient_blood_pressure: Colnec patient blood pressure.v0
+    attributes:
+      patient_blood_pressure:
+        heart_rate_pulse: "Rate"
+        blood_pressure_systolic: "Systolic"
+        blood_pressure_diastolic: "Diastolic"

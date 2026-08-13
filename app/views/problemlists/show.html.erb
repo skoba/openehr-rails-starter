@@ -1,0 +1,25 @@
+<h1>Problemlist</h1>
+
+<p>
+  <strong><%= Problemlist.human_attribute_name(:problem_diagnosis_problem_diagnosis_name) %></strong>:
+  <%= @problemlist.problem_diagnosis_problem_diagnosis_name %>
+</p>
+<p>
+  <strong><%= Problemlist.human_attribute_name(:problem_diagnosis_date_time_of_onset) %></strong>:
+  <%= @problemlist.problem_diagnosis_date_time_of_onset %>
+</p>
+<p>
+  <strong><%= Problemlist.human_attribute_name(:problem_diagnosis_date_time_clinically_recognised) %></strong>:
+  <%= @problemlist.problem_diagnosis_date_time_clinically_recognised %>
+</p>
+<p>
+  <strong><%= Problemlist.human_attribute_name(:problem_diagnosis_date_time_of_resolution) %></strong>:
+  <%= @problemlist.problem_diagnosis_date_time_of_resolution %>
+</p>
+<p>
+  <strong><%= Problemlist.human_attribute_name(:problem_diagnosis_diagnostic_certainty) %></strong>:
+  <%= @problemlist.problem_diagnosis_diagnostic_certainty %>
+</p>
+
+<%= link_to 'Edit', edit_problemlist_path(@problemlist) %> |
+<%= link_to 'Back', problemlists_path %>

@@ -1,0 +1,43 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "openehr-observation-body-weight-v2",
+  "url": "urn:openehr:openEHR-EHR-OBSERVATION.body_weight.v2",
+  "name": "BodyWeight",
+  "title": "openEHR Body weight (openEHR-EHR-OBSERVATION.body_weight.v2)",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "path": "Observation.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.body_weight.v2"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.value[x]",
+        "min": 0,
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ],
+        "patternQuantity": {
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      }
+    ]
+  }
+}

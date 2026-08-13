@@ -1,0 +1,21 @@
+<h1>Bmi calculation</h1>
+
+<p>
+  <strong><%= BmiCalculation.human_attribute_name(:height) %></strong>:
+  <%= @bmi_calculation.height %> cm
+</p>
+<p>
+  <strong><%= BmiCalculation.human_attribute_name(:body_weight) %></strong>:
+  <%= @bmi_calculation.body_weight %> kg
+</p>
+<p>
+  <strong><%= BmiCalculation.human_attribute_name(:body_mass_index) %></strong>:
+  <%= @bmi_calculation.body_mass_index %> kg/m2
+</p>
+<p>
+  <strong><%= BmiCalculation.human_attribute_name(:body_mass_index_at0013) %></strong>:
+  <%= @bmi_calculation.body_mass_index_at0013 %>
+</p>
+
+<%= link_to 'Edit', edit_bmi_calculation_path(@bmi_calculation) %> |
+<%= link_to 'Back', bmi_calculations_path %>

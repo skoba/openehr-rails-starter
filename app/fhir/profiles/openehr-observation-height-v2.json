@@ -1,0 +1,43 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "openehr-observation-height-v2",
+  "url": "urn:openehr:openEHR-EHR-OBSERVATION.height.v2",
+  "name": "Height",
+  "title": "openEHR Height (openEHR-EHR-OBSERVATION.height.v2)",
+  "status": "draft",
+  "fhirVersion": "5.0.0",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "path": "Observation.code",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://openehr.org/ckm/archetypes",
+              "code": "openEHR-EHR-OBSERVATION.height.v2"
+            }
+          ]
+        }
+      },
+      {
+        "path": "Observation.value[x]",
+        "min": 0,
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ],
+        "patternQuantity": {
+          "unit": "cm",
+          "system": "http://unitsofmeasure.org",
+          "code": "cm"
+        }
+      }
+    ]
+  }
+}
